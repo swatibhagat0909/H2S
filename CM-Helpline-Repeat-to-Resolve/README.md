@@ -97,6 +97,7 @@ F1 अकेला सफलता का प्रमाण नहीं है
 - [`index.html`](index.html): चलने योग्य dashboard prototype का entry point।
 - [`styles.css`](styles.css): responsive dashboard styling।
 - [`app.js`](app.js): synthetic data, filters, human review और demo action tracker।
+- [`package.json`](package.json), [`build.js`](build.js), [`vercel.json`](vercel.json): dependency-free static build और Vercel output configuration।
 - [`pilot-plan.md`](pilot-plan.md): 8–12 सप्ताह का पायलट, चरण और मूल्यांकन।
 - [`data-and-governance.md`](data-and-governance.md): न्यूनतम डेटा, सुरक्षा, गोपनीयता और जिम्मेदार उपयोग।
 
@@ -108,5 +109,16 @@ F1 अकेला सफलता का प्रमाण नहीं है
 4. Pattern review करें, कार्रवाई जोड़ें और उसका status बदलें / Review a pattern, add an action, and update its status.
 
 यह Hindi और English दोनों भाषाओं वाला static frontend demo है: इसमें कोई backend, login या असली CM Helpline data integration नहीं है। उदाहरण काल्पनिक हैं और review/action changes केवल खुले browser session में रहते हैं। This is a bilingual Hindi/English static frontend demo with no backend, login, or real CM Helpline integration. Examples are synthetic, and review/action changes remain only in the open browser session.
+
+## Vercel deployment
+
+- **Root Directory:** `CM-Helpline-Repeat-to-Resolve`
+- **Framework Preset:** `Other`
+- **Build Command:** `npm run build` (also set in `vercel.json`)
+- **Output Directory:** `dist` (also set in `vercel.json`)
+- **Install Command:** leave blank; this project has no external dependencies.
+- **Environment Variables:** none required.
+
+The build script copies only the dashboard's HTML, CSS, and JavaScript into `dist/`. No package installation is needed.
 
 इसे production में लगाने से पहले स्वीकृत backend/API, authentication, authorization, audit logging, de-identification pipeline, retention controls, security review और विभागीय data approval की आवश्यकता होगी. Production use requires an approved backend/API, authentication, authorization, audit logging, a de-identification pipeline, retention controls, security review, and departmental data approval.
