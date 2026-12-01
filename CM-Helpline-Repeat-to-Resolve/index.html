@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Repeat-to-Resolve | CM Helpline 181</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Repeat-to-Resolve home">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span><strong>Repeat-to-Resolve</strong><small data-i18n="brandSubtitle">CM Helpline 181 · सेवा सुधार डैशबोर्ड</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="demo-badge"><span aria-hidden="true">●</span> <span data-i18n="demoData">डेमो डेटा</span></span>
+      <button class="language-button" id="language-toggle" type="button" aria-label="Switch language">English</button>
+      <span class="user-chip"><span class="avatar">अ</span><span data-i18n="role">विभागीय अधिकारी</span></span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">सेवा वितरण · पैटर्न से रोकथाम तक</p>
+        <h1 data-i18n="pageTitle">शिकायतों के पीछे की समस्या पहचानें</h1>
+        <p class="lede" data-i18n="pageLede">बार-बार आने वाले मुद्दों की समीक्षा करें और रोकथाम की कार्रवाई ट्रैक करें। सभी उदाहरण काल्पनिक हैं।</p>
+      </div>
+      <div class="updated"><span class="status-dot"></span> <span data-i18n="demoEnvironment">डेमो वातावरण · कोई लाइव डेटा नहीं</span></div>
+    </section>
+
+    <section class="filters panel" aria-label="Dashboard filters" data-i18n-aria="filters">
+      <div class="filter-title"><span class="filter-icon" aria-hidden="true">⌕</span><strong data-i18n="filters">दृश्य फ़िल्टर</strong></div>
+      <label><span data-i18n="district">जिला</span>
+        <select id="district-filter" aria-label="जिले के अनुसार फ़िल्टर" data-i18n-aria="districtFilter">
+          <option value="all" data-i18n="allDistricts">सभी जिले</option>
+        </select>
+      </label>
+      <label><span data-i18n="department">विभाग</span>
+        <select id="department-filter" aria-label="विभाग के अनुसार फ़िल्टर" data-i18n-aria="departmentFilter">
+          <option value="all" data-i18n="allDepartments">सभी विभाग</option>
+        </select>
+      </label>
+      <button class="text-button" id="reset-filters" type="button" data-i18n="resetFilters">फ़िल्टर साफ़ करें</button>
+    </section>
+
+    <section class="kpi-grid" aria-label="मुख्य संकेतक" data-i18n-aria="keyMetrics">
+      <article class="kpi panel">
+        <div class="kpi-top"><span data-i18n="kpiPatterns">समीक्षा योग्य पैटर्न</span><span class="kpi-icon purple">◈</span></div>
+        <strong id="kpi-patterns">—</strong>
+        <small data-i18n="currentFilter">वर्तमान फ़िल्टर में</small>
+      </article>
+      <article class="kpi panel">
+        <div class="kpi-top"><span data-i18n="kpiComplaints">संबंधित शिकायतें</span><span class="kpi-icon blue">▤</span></div>
+        <strong id="kpi-complaints">—</strong>
+        <small data-i18n="demoRecords">डेमो रिकॉर्ड का कुल</small>
+      </article>
+      <article class="kpi panel">
+        <div class="kpi-top"><span data-i18n="kpiRepeat">पुनरावृत्ति संकेत</span><span class="kpi-icon orange">↻</span></div>
+        <strong id="kpi-repeat">—</strong>
+        <small data-i18n="estimatedRate">समीक्षा हेतु अनुमानित दर</small>
+      </article>
+      <article class="kpi panel">
+        <div class="kpi-top"><span data-i18n="kpiActions">खुली रोकथाम कार्रवाई</span><span class="kpi-icon green">✓</span></div>
+        <strong id="kpi-actions">—</strong>
+        <small data-i18n="demoSession">इस डेमो सत्र में</small>
+      </article>
+    </section>
+
+    <section class="workspace-grid">
+      <aside class="panel pattern-panel" aria-labelledby="pattern-heading">
+        <div class="panel-heading">
+          <div><h2 id="pattern-heading" data-i18n="emergingPatterns">उभरते पैटर्न</h2><p data-i18n="selectPattern">क्लस्टर चुनकर उसका विवरण देखें</p></div>
+          <span class="counter" id="pattern-count">0</span>
+        </div>
+        <div class="pattern-list" id="pattern-list" aria-live="polite"></div>
+        <p class="empty-state hidden" id="empty-patterns" data-i18n="noPatterns">इन फ़िल्टरों के लिए कोई पैटर्न नहीं मिला।</p>
+      </aside>
+
+      <section class="panel detail-panel" aria-labelledby="detail-heading">
+        <div class="panel-heading detail-heading">
+          <div><p class="eyebrow" data-i18n="humanReview">मानव समीक्षा आवश्यक</p><h2 id="detail-heading" data-i18n="patternDetails">पैटर्न विवरण</h2></div>
+          <span class="confidence" id="confidence"></span>
+        </div>
+        <div id="cluster-detail" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section class="panel actions-panel" aria-labelledby="actions-heading">
+      <div class="panel-heading">
+        <div><h2 id="actions-heading" data-i18n="actionTracker">रोकथाम कार्रवाई ट्रैकर</h2><p data-i18n="actionTrackerDescription">कार्रवाई विभागीय अधिकारी द्वारा तय और दर्ज की जाती है</p></div>
+        <span class="counter" id="action-count">0</span>
+      </div>
+      <form class="action-form" id="action-form">
+        <label class="field-wide"><span data-i18n="actionLabel">प्रस्तावित कार्रवाई</span>
+          <input id="action-title" name="title" type="text" maxlength="140" placeholder="उदाहरण: लंबित सत्यापन प्रक्रिया की समीक्षा" data-i18n-placeholder="actionPlaceholder" required>
+        </label>
+        <label><span data-i18n="ownerLabel">जिम्मेदार इकाई</span>
+          <input id="action-owner" name="owner" type="text" maxlength="80" placeholder="उदाहरण: जिला सेवा नोडल अधिकारी" data-i18n-placeholder="ownerPlaceholder" required>
+        </label>
+        <label><span data-i18n="dueDate">लक्ष्य तारीख</span>
+          <input id="action-due" name="due" type="date" required>
+        </label>
+        <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> <span data-i18n="addAction">कार्रवाई जोड़ें</span></button>
+      </form>
+      <p class="form-message" id="form-message" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="columnPattern">पैटर्न</th><th data-i18n="columnAction">रोकथाम कार्रवाई</th><th data-i18n="columnOwner">जिम्मेदार इकाई</th><th data-i18n="columnDue">लक्ष्य तारीख</th><th data-i18n="columnStatus">स्थिति</th><th data-i18n="columnUpdate">अपडेट</th></tr></thead>
+          <tbody id="action-rows"></tbody>
+        </table>
+        <p class="empty-state" id="empty-actions" data-i18n="noActions">अभी कोई कार्रवाई दर्ज नहीं है। ऊपर फ़ॉर्म से कार्रवाई जोड़ें।</p>
+      </div>
+    </section>
+
+    <footer class="disclaimer">
+      <span class="shield" aria-hidden="true">◆</span>
+      <p data-i18n="disclaimer"><strong>जिम्मेदार उपयोग:</strong> यह केवल synthetic data वाला UI prototype है। यह root cause सिद्ध नहीं करता और कोई शिकायत/व्यक्ति-आधारित निर्णय नहीं लेता। वास्तविक उपयोग से पहले विभागीय डेटा अनुमति, de-identification, role-based access, audit और सुरक्षा समीक्षा अनिवार्य है।</p>
+    </footer>
+  </main>
+</body>
+</html>
